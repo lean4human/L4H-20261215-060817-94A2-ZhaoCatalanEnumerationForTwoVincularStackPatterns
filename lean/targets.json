@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-060817-94A2-ZhaoCatalanEnumerationForTwoVincularStackPatterns",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "4464d32812fc808055eb67f6c3aa7a87d335826819e8b58a0daf20cfc9284b8f",
+      "source": {
+        "revision": "becebb4cfc445c9b731344ed9d83fcb68892e603",
+        "path": "README.md",
+        "sha256": "1e8bbd06d6f6601a4f6538f182514485106a61d60286936f955d444c2161810b",
+        "authors": [
+          "William Zhao"
+        ],
+        "locator": "Section 5, Table 4, first pair in the Catalan row and the conjecture sentence immediately below Table 4, printed and PDF page 21.",
+        "prior_credit": "William Zhao proposed the enumeration in Table 4. OEIS A000108 identifies the Catalan sequence. Zhao cites Katalin Berlow for work on the classical two-pattern stacks."
+      },
+      "reading": {
+        "en": {
+          "statement": "Prove or disprove Zhao’s conjecture that for every integer $n\\ge 1$,\n\n$$\\left|\\operatorname{Sort}_n\\!\\left(\\mathrm{SC}_{1\\underline{23},\\,2\\underline{13}}\\right)\\right|=C_n=\\frac{1}{n+1}\\binom{2n}{n}.$$",
+          "title": "Catalan enumeration for the stack avoiding both vincular patterns 1-23 and 2-13",
+          "value": "The frozen target specifies how adjacency in the first stack and classical avoidance in the output determine the sorting class being counted."
+        },
+        "zh": {
+          "statement": "证明或否证 Zhao 的猜想：对每个整数 $n\\ge 1$，有\n\n$$\\left|\\operatorname{Sort}_n\\!\\left(\\mathrm{SC}_{1\\underline{23},\\,2\\underline{13}}\\right)\\right|=C_n=\\frac{1}{n+1}\\binom{2n}{n}.$$",
+          "title": "同时规避纽带模式 1-23 和 2-13 的栈的 Catalan 枚举",
+          "value": "冻结目标明确了第一道栈的相邻限制与输出的经典模式规避条件如何决定被计数的排序类。"
+        }
+      }
+    }
+  }
 }
