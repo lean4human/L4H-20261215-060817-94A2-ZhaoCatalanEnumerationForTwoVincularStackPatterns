@@ -15,14 +15,14 @@
       "state": "preparing",
       "target_digest": "4464d32812fc808055eb67f6c3aa7a87d335826819e8b58a0daf20cfc9284b8f",
       "source": {
-        "revision": "becebb4cfc445c9b731344ed9d83fcb68892e603",
+        "revision": "f184e22baf4c622660daba7276ff0113087685ac",
         "path": "README.md",
-        "sha256": "1e8bbd06d6f6601a4f6538f182514485106a61d60286936f955d444c2161810b",
+        "sha256": "40c5688d2bb6a8c44e536d57847372ae456d8569ba8c81dace3e169bdc2efa7c",
         "authors": [
           "William Zhao"
         ],
         "locator": "Section 5, Table 4, first pair in the Catalan row and the conjecture sentence immediately below Table 4, printed and PDF page 21.",
-        "prior_credit": "William Zhao proposed the enumeration in Table 4. OEIS A000108 identifies the Catalan sequence. Zhao cites Katalin Berlow for work on the classical two-pattern stacks."
+        "prior_credit": "William Zhao conjectured the vincular enumeration on p. 21 of arXiv:2410.17057v1. Baril, Cerbai, Khalil and Vajnovszki (arXiv:2004.01812v2, Theorem 2) and Katalin Berlow (arXiv:2008.01164v2, Corollary 1.7) prove the classical {123,213} enumeration. The independent review proves that joint last-two adjacency avoidance gives the same first stack on every input. Knuth identifies classical 231 avoidance for the second stack. OEIS A000108 identifies the Catalan sequence."
       },
       "reading": {
         "en": {
