@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "4464d32812fc808055eb67f6c3aa7a87d335826819e8b58a0daf20cfc9284b8f",
-      "source": {
-        "revision": "f184e22baf4c622660daba7276ff0113087685ac",
-        "path": "README.md",
-        "sha256": "40c5688d2bb6a8c44e536d57847372ae456d8569ba8c81dace3e169bdc2efa7c",
-        "authors": [
-          "William Zhao"
-        ],
-        "locator": "Section 5, Table 4, first pair in the Catalan row and the conjecture sentence immediately below Table 4, printed and PDF page 21.",
-        "prior_credit": "William Zhao conjectured the vincular enumeration on p. 21 of arXiv:2410.17057v1. Baril, Cerbai, Khalil and Vajnovszki (arXiv:2004.01812v2, Theorem 2) and Katalin Berlow (arXiv:2008.01164v2, Corollary 1.7) prove the classical {123,213} enumeration. The independent review proves that joint last-two adjacency avoidance gives the same first stack on every input. Knuth identifies classical 231 avoidance for the second stack. OEIS A000108 identifies the Catalan sequence."
-      },
       "reading": {
         "en": {
           "statement": "Prove or disprove Zhao’s conjecture that for every integer $n\\ge 1$,\n\n$$\\left|\\operatorname{Sort}_n\\!\\left(\\mathrm{SC}_{1\\underline{23},\\,2\\underline{13}}\\right)\\right|=C_n=\\frac{1}{n+1}\\binom{2n}{n}.$$",
@@ -35,7 +23,43 @@
           "title": "同时规避纽带模式 1-23 和 2-13 的栈的 Catalan 枚举",
           "value": "冻结目标明确了第一道栈的相邻限制与输出的经典模式规避条件如何决定被计数的排序类。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "空栈直接接受新项，旧栈不足两项无相邻对，输入耗尽按栈字顺序清栈。长度 1 或 2 时第一道栈只反转输入，输出不含长度 3 的模式，计数为 1、2。n=0 是自然延拓边界，唯一空排列给 C_0=1，原问量词从 1 开始。",
+        "correspondence": {
+          "conclusion": "过滤后基数 sortableCount n 等于排序类基数，catalan n 是同一下标的 C_n=binom(2n,n)/(n+1)。两个固定文献均经联合规避等价推出这条全称等式。",
+          "correspondence": "设 w 为任意互异值的有限栈字。每个纽带出现也是经典出现。反过来，若 i<j<k 见证经典 123 或 213，则 w_k>M=max(w_i,w_j)。在 j<t≤k 中取首个满足 w_t>M 的 t。若 t=j+1，则 w_{t−1}=w_j≤M，否则由 t 的最小性也有 w_{t−1}≤M。所以 i<t−1<t，且 w_{t−1}≤M<w_t。值互异，故 w_i<w_{t−1} 或 w_{t−1}<w_i。前者给出 1-23，后者给出 2-13，见证位置均为 (i,t−1,t)。因此每个栈字上的两个联合规避条件等价，包括尚未获准压栈的候选字。 固定任意 n≥1 及输入 π∈S_n，从相同的（空输出、空栈、π）开始比较纽带栈和经典栈。若还有输入，对同一拟压入的完整栈字应用联合规避等价。许可时两者都压入同一项并消耗它。受阻时两者都弹出同一栈顶并保留该输入项。对动作次数归纳，已输出前缀、当前栈与未读输入始终一致。输入耗尽后两者都从顶至底清栈。因此对每个输入第一道完整输出相同，第二道采用同一 West 栈，合格输入集合逐元素相等。",
+          "definitions": "Zhao 第 1–4 页与第 21 页给出右贪心规则、栈的阅读方向、下划线语义及两种模式的联合规避。第 4 页第 3 节和引理 3.1 定义排序类并以经典 231 规避刻画第二道 West 栈。",
+          "hypotheses": "取任意整数 n≥1 及 S_n 的任一排列。Lean 取任意自然数 n，前提为 1≤n。输入为 Fin n 的一个置换按索引读出再逐值加一，第一道栈从空栈开始。",
+          "reviewer": "site-review-zv1il1ONy78zBEqS19hxHsAgeLv0l3zmsismIz8tuRQ",
+          "scope": "本题处理 Zhao v1 表 4 的首个 Catalan 条目。Zhao 的提问在管理引文中标 original-conjecture，两个经典结果经评审移接后在各自引文中标 prior-solution。表 4 的 Catalan 行第一排第三项是 2-31、3-21，两者后两位相邻。逐值取补 x↦n+1−x 把本题纽带对换成这对，把经典对换成 {321,231}，所以该项同样能归约到相应经典栈。取补在这里用于第一道限制，因为它把第二道的经典 231 变为 213。输入 123 在本题输出 321 并通过，在该项尝试压入 3 时弹出 2，清栈后输出 231，因而被拒绝。同一 Catalan 行第二排第三项是 13-2、31-2，两者前两位相邻。经典 132 或 312 的见证 i<j<k 使 w_i 与 w_j 分处 w_k 两侧。在 i 至 j 找首次换侧的相邻对，该对与 w_k 构成 13-2 或 31-2。反向蕴含由忘掉相邻条件得到，所以该项的第一道输出等于经典 {132,312} 栈。输入 2314 在本题没有提前弹栈，输出 4132，规避经典 231。在该项拟压 1、4 时分别先弹 3、1，最终输出 3142，含子序列 (3,4,2)。三项的经典第一道栈由同两篇文献知为双射。若本题的第一道栈为 F，另项为 G，则 G⁻¹∘F 保持第一道输出并在两排序类间给出双射，逆为 F⁻¹∘G。不同的成员见证确定各自的表项范围。",
+          "source_statement": "William Zhao, Stack-Sorting with Stacks Avoiding Vincular Patterns, arXiv:2410.17057v1 (19 October 2024), §5, Table 4, printed and PDF p. 21. The first pair in the Catalan row is 1-23 and 2-13, with 23 and 13 underlined respectively, and the row prints C_n and A000108. The next sentence reads “We leave the proof of these results tabulated in Table 4 as conjectures.”"
+        },
+        "dependencies": "Baril、Cerbai、Khalil 和 Vajnovszki 的 arXiv:2004.01812v2 第 2 页第 2 节定义从顶至底读的右贪心限制栈，命题 1 刻画第二道 21 规避栈可排序的输出为 Av_n(231)。第 4–5 页第 4 节及引理 2 把一次压栈与反向运行中的弹栈对应，得到首两项互换模式对的长度保持双射。定理 2 明列经典 Sort_n(123,213) 的基数为 c_n。Berlow 的 arXiv:2008.01164v2 第 2–3 页定义 1.2、1.3、1.4 给出经典规避、受限栈和 reduced 条件。集合 T={123,213} 的不同模式同长，互不包含，因而是 reduced。123 调换首两项后为 213，反过来也成立，故 T 满足定理 1.5 的封闭条件。第一道映射 F=s_T 在每个 S_n 上为双射，逆为 r∘F∘r，其中 r 反转字。定义 1.6 规定第二道为 West 的 s。第 6 页推论 1.7 的证明取原像 F⁻¹(s⁻¹(id_n))，其基数为 |s⁻¹(id_n)|=C_n。两条文献各自通过逐栈字的联合规避与逐输入的运行对应，给出全部 n≥1 的答案。 Mathlib 的 catalan n 使用同一编号，起点为 C_0=1，递推为 C_{m+1}=∑_{i=0}^{m} C_i C_{m−i}。按首次回到高度零分解非空 Dyck 路径，去掉包围第一段的上步与下步，得到长度分别为 2i 和 2(m−i) 的两条路径，故路径计数满足同一递推。对有 n 个上步和 n 个下步的路径，反射首次到达高度 −1 的初段，把越界路径双射到有 n+1 个上步、n−1 个下步的路径。因此 n≥1 时 C_n=binom(2n,n)−binom(2n,n+1)=binom(2n,n)/(n+1)，该商为整数。Baril 等第 2 页给出同一公式及 A000108。",
+        "domains": "Fin n 下标 i 对应位置 i.val+1，排列值 (π i).val+1 落在 1 至 n。压栈、弹栈和清栈只是移动值，未读输入、栈和输出前缀的互异项合起来总是原输入的各项。完整输出仍属于 S_n。",
+        "evidence": {
+          "audit_sha256": "ac0981dcf3bffc21ef9552171e0fd508b1f1cc0c383dbd5281cfb16d5a2d6de3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "57d1fe56564728029b10b292b6c980d37d6e4b8402034325a19b94c429852ff8"
+        },
+        "nonvacuity": "每个正长度都有恒等输入。第一道栈的双射性还给出恒等输出的输入原像，恒等输出规避 231，故合格集合在每个正长度非空。",
+        "preparer": "site-publication-f184e22baf4c622660daba7276ff0113087685ac",
+        "reviewer": "site-review-zv1il1ONy78zBEqS19hxHsAgeLv0l3zmsismIz8tuRQ",
+        "source_sha256": "40c5688d2bb6a8c44e536d57847372ae456d8569ba8c81dace3e169bdc2efa7c",
+        "target_digest": "4464d32812fc808055eb67f6c3aa7a87d335826819e8b58a0daf20cfc9284b8f"
+      },
+      "source": {
+        "authors": [
+          "William Zhao"
+        ],
+        "locator": "Section 5, Table 4, first pair in the Catalan row and the conjecture sentence immediately below Table 4, printed and PDF page 21.",
+        "path": "README.md",
+        "prior_credit": "William Zhao conjectured the vincular enumeration on p. 21 of arXiv:2410.17057v1. Baril, Cerbai, Khalil and Vajnovszki (arXiv:2004.01812v2, Theorem 2) and Katalin Berlow (arXiv:2008.01164v2, Corollary 1.7) prove the classical {123,213} enumeration. The independent review proves that joint last-two adjacency avoidance gives the same first stack on every input. Knuth identifies classical 231 avoidance for the second stack. OEIS A000108 identifies the Catalan sequence.",
+        "revision": "f184e22baf4c622660daba7276ff0113087685ac",
+        "sha256": "40c5688d2bb6a8c44e536d57847372ae456d8569ba8c81dace3e169bdc2efa7c"
+      },
+      "state": "ready",
+      "target_digest": "4464d32812fc808055eb67f6c3aa7a87d335826819e8b58a0daf20cfc9284b8f"
     }
   }
 }
