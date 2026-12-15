@@ -1,0 +1,141 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Write $S_n$ for the permutations of $\\{1,\\ldots,n\\}$ in one-line notation.",
+      "id": "en-permutation-domain",
+      "lean_fragment": "def ZhaoTableFour.sortableCount (n : ℕ) : ℕ :=\n  ((Finset.univ : Finset (Equiv.Perm (Fin n))).filter fun π =>\n    let input := List.ofFn fun i : Fin n => (π i).val + 1\n    ZhaoTableFour.avoids231 (ZhaoTableFour.stackSort input []) = true).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In a stack word $w$, read from top to bottom, an occurrence of $1\\underline{23}$ has indices $i<j<j+1$ and values $w_i<w_j<w_{j+1}$.",
+      "id": "en-pattern-123",
+      "lean_fragment": "def ZhaoTableFour.blocksPush (x : ℕ) (stack : List ℕ) : Bool :=\n  (stack.zip stack.tail).any fun (y, z) =>\n    decide ((x < y ∧ y < z) ∨ (y < x ∧ x < z))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An occurrence of $2\\underline{13}$ has the same index condition and values $w_j<w_i<w_{j+1}$.",
+      "id": "en-pattern-213",
+      "lean_fragment": "def ZhaoTableFour.blocksPush (x : ℕ) (stack : List ℕ) : Bool :=\n  (stack.zip stack.tail).any fun (y, z) =>\n    decide ((x < y ∧ y < z) ∨ (y < x ∧ x < z))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The right-greedy map $\\mathrm{SC}_{1\\underline{23},\\,2\\underline{13}}$ starts with an empty stack and reads the input from left to right. Push the next input entry if the resulting stack avoids both patterns. Otherwise pop the stack top to the output and retry the same input entry. When the input is exhausted, pop the remaining stack to the output.",
+      "id": "en-right-greedy-stack",
+      "lean_fragment": "def ZhaoTableFour.push (x : ℕ) : List ℕ → List ℕ × List ℕ\n  | [] => ([], [x])\n  | y :: rest =>\n      if ZhaoTableFour.blocksPush x (y :: rest) then\n        let (popped, newStack) := ZhaoTableFour.push x rest\n        (y :: popped, newStack)\n      else\n        ([], x :: y :: rest)\n\ndef ZhaoTableFour.stackSort : List ℕ → List ℕ → List ℕ\n  | [], stack => stack\n  | x :: input, stack =>\n      let (popped, newStack) := ZhaoTableFour.push x stack\n      popped ++ ZhaoTableFour.stackSort input newStack",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A classical $231$ occurrence in an output word $v$ has indices $i<j<k$ with $v_k<v_i<v_j$. This output condition is equivalent to sorting to the identity by following the first map with West’s stack-sorting map.",
+      "id": "en-classical-output",
+      "lean_fragment": "def ZhaoTableFour.contains231StartingWith (x : ℕ) : List ℕ → Bool\n  | [] => false\n  | y :: rest =>\n      (decide (x < y) && rest.any (fun z => decide (z < x))) ||\n        ZhaoTableFour.contains231StartingWith x rest\n\ndef ZhaoTableFour.avoids231 : List ℕ → Bool\n  | [] => true\n  | x :: rest =>\n      !ZhaoTableFour.contains231StartingWith x rest && ZhaoTableFour.avoids231 rest",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove or disprove Zhao’s conjecture that for every integer $n\\ge 1$,\n\n$$\\left|\\operatorname{Sort}_n\\!\\left(\\mathrm{SC}_{1\\underline{23},\\,2\\underline{13}}\\right)\\right|=C_n=\\frac{1}{n+1}\\binom{2n}{n}.$$",
+      "id": "en-catalan-claim",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n → ZhaoTableFour.sortableCount n = catalan n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "以 $S_n$ 表示 $\\{1,\\ldots,n\\}$ 上采用一行记法的排列集合。",
+      "id": "zh-permutation-domain",
+      "lean_fragment": "def ZhaoTableFour.sortableCount (n : ℕ) : ℕ :=\n  ((Finset.univ : Finset (Equiv.Perm (Fin n))).filter fun π =>\n    let input := List.ofFn fun i : Fin n => (π i).val + 1\n    ZhaoTableFour.avoids231 (ZhaoTableFour.stackSort input []) = true).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "将栈中各项从栈顶向栈底读为字 $w$。模式 $1\\underline{23}$ 的一次出现由位置 $i<j<j+1$ 给出，其值满足 $w_i<w_j<w_{j+1}$。模式 $2\\underline{13}$ 的位置条件相同，其值满足 $w_j<w_i<w_{j+1}$。两处下划线都要求相应的后两位相邻。",
+      "id": "zh-vincular-patterns",
+      "lean_fragment": "def ZhaoTableFour.blocksPush (x : ℕ) (stack : List ℕ) : Bool :=\n  (stack.zip stack.tail).any fun (y, z) =>\n    decide ((x < y ∧ y < z) ∨ (y < x ∧ x < z))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "右贪心映射 $\\mathrm{SC}_{1\\underline{23},\\,2\\underline{13}}$ 从空栈开始，从左到右读取输入。如果压入下一项后栈同时规避这两个模式，就压入该项。否则将栈顶弹出并接到输出末尾，再尝试压入同一项。",
+      "id": "zh-push-retry",
+      "lean_fragment": "def ZhaoTableFour.push (x : ℕ) : List ℕ → List ℕ × List ℕ\n  | [] => ([], [x])\n  | y :: rest =>\n      if ZhaoTableFour.blocksPush x (y :: rest) then\n        let (popped, newStack) := ZhaoTableFour.push x rest\n        (y :: popped, newStack)\n      else\n        ([], x :: y :: rest)\n\ndef ZhaoTableFour.stackSort : List ℕ → List ℕ → List ℕ\n  | [], stack => stack\n  | x :: input, stack =>\n      let (popped, newStack) := ZhaoTableFour.push x stack\n      popped ++ ZhaoTableFour.stackSort input newStack",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "输入耗尽后，依次弹出栈中余项并接到输出末尾。",
+      "id": "zh-final-drain",
+      "lean_fragment": "def ZhaoTableFour.stackSort : List ℕ → List ℕ → List ℕ\n  | [], stack => stack\n  | x :: input, stack =>\n      let (popped, newStack) := ZhaoTableFour.push x stack\n      popped ++ ZhaoTableFour.stackSort input newStack",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "排序类 $\\operatorname{Sort}_n$ 由 $S_n$ 中输出规避经典模式 $231$ 的输入组成。输出字 $v$ 中经典 $231$ 的一次出现由位置 $i<j<k$ 给出，其值满足 $v_k<v_i<v_j$。该输出条件等价于再施加 West 栈排序映射后得到恒等排列。",
+      "id": "zh-sorting-class",
+      "lean_fragment": "def ZhaoTableFour.contains231StartingWith (x : ℕ) : List ℕ → Bool\n  | [] => false\n  | y :: rest =>\n      (decide (x < y) && rest.any (fun z => decide (z < x))) ||\n        ZhaoTableFour.contains231StartingWith x rest\n\ndef ZhaoTableFour.avoids231 : List ℕ → Bool\n  | [] => true\n  | x :: rest =>\n      !ZhaoTableFour.contains231StartingWith x rest && ZhaoTableFour.avoids231 rest\n\ndef ZhaoTableFour.sortableCount (n : ℕ) : ℕ :=\n  ((Finset.univ : Finset (Equiv.Perm (Fin n))).filter fun π =>\n    let input := List.ofFn fun i : Fin n => (π i).val + 1\n    ZhaoTableFour.avoids231 (ZhaoTableFour.stackSort input []) = true).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "证明或否证 Zhao 的猜想：对每个整数 $n\\ge 1$，有\n\n$$\\left|\\operatorname{Sort}_n\\!\\left(\\mathrm{SC}_{1\\underline{23},\\,2\\underline{13}}\\right)\\right|=C_n=\\frac{1}{n+1}\\binom{2n}{n}.$$",
+      "id": "zh-catalan-claim",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n → ZhaoTableFour.sortableCount n = catalan n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f184e22baf4c622660daba7276ff0113087685ac",
+  "reading": {
+    "en": {
+      "contribution": "Joint avoidance of the two vincular patterns is equivalent to joint avoidance of classical 123 and 213 on every stack word. The two first stacks therefore give the same output on each input. Each of the cited classical results yields the Catalan count at every positive length.",
+      "credit": "William Zhao stated the vincular conjecture in arXiv:2410.17057v1, Table 4, p. 21. Jean-Luc Baril, Giulio Cerbai, Carine Khalil and Vincent Vajnovszki proved the classical count in Theorem 2 of arXiv:2004.01812v2. Katalin Berlow proved it via Corollary 1.7 of arXiv:2008.01164v2. Knuth’s characterization identifies the outputs sorted by West’s map. The source audit supplies the joint avoidance equivalence that transfers the classical counts to Zhao’s pair.",
+      "motivation": "Zhao asks whether a stack forbidding both 1-23 and 2-13, followed by West’s stack, sorts a Catalan number of permutations at every positive length. Both forbidden patterns require adjacency of the last two selected positions.",
+      "statement": "Prove or disprove Zhao’s conjecture that for every integer $n\\ge 1$,\n\n$$\\left|\\operatorname{Sort}_n\\!\\left(\\mathrm{SC}_{1\\underline{23},\\,2\\underline{13}}\\right)\\right|=C_n=\\frac{1}{n+1}\\binom{2n}{n}.$$",
+      "title": "Catalan enumeration for the stack avoiding both vincular patterns 1-23 and 2-13"
+    },
+    "zh": {
+      "contribution": "在每个栈字上，同时规避两种纽带模式等价于同时规避经典模式 123 与 213。两台第一道栈逐输入给出相同输出，因此两篇文献的经典计数都能推出所有正长度上的卡特兰计数。",
+      "credit": "William Zhao 在 arXiv:2410.17057v1 第 21 页表 4 提出纽带模式猜想。Jean-Luc Baril、Giulio Cerbai、Carine Khalil 和 Vincent Vajnovszki 在 arXiv:2004.01812v2 定理 2 证明经典计数，Katalin Berlow 在 arXiv:2008.01164v2 推论 1.7 给出同一经典计数。第二道 West 栈可排序的输出由 Knuth 的 231 规避判据刻画。来源评审给出联合规避等价，将经典计数移接到 Zhao 的模式对。",
+      "motivation": "Zhao 表 4 询问，先经过同时规避 1-23 与 2-13 的栈，再经过 West 栈，可排序的排列在每个正长度上是否恰有相应的卡特兰数个。两个禁形都要求所选的后两项相邻。",
+      "statement": "证明或否证 Zhao 的猜想：对每个整数 $n\\ge 1$，有\n\n$$\\left|\\operatorname{Sort}_n\\!\\left(\\mathrm{SC}_{1\\underline{23},\\,2\\underline{13}}\\right)\\right|=C_n=\\frac{1}{n+1}\\binom{2n}{n}.$$",
+      "title": "同时规避纽带模式 1-23 和 2-13 的栈的 Catalan 枚举"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-060817-94A2-ZhaoCatalanEnumerationForTwoVincularStackPatterns",
+  "review_scope": {
+    "boundary_cases": "空栈直接接受新项，旧栈不足两项无相邻对，输入耗尽按栈字顺序清栈。长度 1 或 2 时第一道栈只反转输入，输出不含长度 3 的模式，计数为 1、2。n=0 是自然延拓边界，唯一空排列给 C_0=1，原问量词从 1 开始。",
+    "correspondence": {
+      "conclusion": "过滤后基数 sortableCount n 等于排序类基数，catalan n 是同一下标的 C_n=binom(2n,n)/(n+1)。两个固定文献均经联合规避等价推出这条全称等式。",
+      "correspondence": "设 w 为任意互异值的有限栈字。每个纽带出现也是经典出现。反过来，若 i<j<k 见证经典 123 或 213，则 w_k>M=max(w_i,w_j)。在 j<t≤k 中取首个满足 w_t>M 的 t。若 t=j+1，则 w_{t−1}=w_j≤M，否则由 t 的最小性也有 w_{t−1}≤M。所以 i<t−1<t，且 w_{t−1}≤M<w_t。值互异，故 w_i<w_{t−1} 或 w_{t−1}<w_i。前者给出 1-23，后者给出 2-13，见证位置均为 (i,t−1,t)。因此每个栈字上的两个联合规避条件等价，包括尚未获准压栈的候选字。 固定任意 n≥1 及输入 π∈S_n，从相同的（空输出、空栈、π）开始比较纽带栈和经典栈。若还有输入，对同一拟压入的完整栈字应用联合规避等价。许可时两者都压入同一项并消耗它。受阻时两者都弹出同一栈顶并保留该输入项。对动作次数归纳，已输出前缀、当前栈与未读输入始终一致。输入耗尽后两者都从顶至底清栈。因此对每个输入第一道完整输出相同，第二道采用同一 West 栈，合格输入集合逐元素相等。",
+      "definitions": "Zhao 第 1–4 页与第 21 页给出右贪心规则、栈的阅读方向、下划线语义及两种模式的联合规避。第 4 页第 3 节和引理 3.1 定义排序类并以经典 231 规避刻画第二道 West 栈。",
+      "hypotheses": "取任意整数 n≥1 及 S_n 的任一排列。Lean 取任意自然数 n，前提为 1≤n。输入为 Fin n 的一个置换按索引读出再逐值加一，第一道栈从空栈开始。",
+      "reviewer": "site-review-zv1il1ONy78zBEqS19hxHsAgeLv0l3zmsismIz8tuRQ",
+      "scope": "本题处理 Zhao v1 表 4 的首个 Catalan 条目。Zhao 的提问在管理引文中标 original-conjecture，两个经典结果经评审移接后在各自引文中标 prior-solution。表 4 的 Catalan 行第一排第三项是 2-31、3-21，两者后两位相邻。逐值取补 x↦n+1−x 把本题纽带对换成这对，把经典对换成 {321,231}，所以该项同样能归约到相应经典栈。取补在这里用于第一道限制，因为它把第二道的经典 231 变为 213。输入 123 在本题输出 321 并通过，在该项尝试压入 3 时弹出 2，清栈后输出 231，因而被拒绝。同一 Catalan 行第二排第三项是 13-2、31-2，两者前两位相邻。经典 132 或 312 的见证 i<j<k 使 w_i 与 w_j 分处 w_k 两侧。在 i 至 j 找首次换侧的相邻对，该对与 w_k 构成 13-2 或 31-2。反向蕴含由忘掉相邻条件得到，所以该项的第一道输出等于经典 {132,312} 栈。输入 2314 在本题没有提前弹栈，输出 4132，规避经典 231。在该项拟压 1、4 时分别先弹 3、1，最终输出 3142，含子序列 (3,4,2)。三项的经典第一道栈由同两篇文献知为双射。若本题的第一道栈为 F，另项为 G，则 G⁻¹∘F 保持第一道输出并在两排序类间给出双射，逆为 F⁻¹∘G。不同的成员见证确定各自的表项范围。",
+      "source_statement": "William Zhao, Stack-Sorting with Stacks Avoiding Vincular Patterns, arXiv:2410.17057v1 (19 October 2024), §5, Table 4, printed and PDF p. 21. The first pair in the Catalan row is 1-23 and 2-13, with 23 and 13 underlined respectively, and the row prints C_n and A000108. The next sentence reads “We leave the proof of these results tabulated in Table 4 as conjectures.”"
+    },
+    "dependencies": "Baril、Cerbai、Khalil 和 Vajnovszki 的 arXiv:2004.01812v2 第 2 页第 2 节定义从顶至底读的右贪心限制栈，命题 1 刻画第二道 21 规避栈可排序的输出为 Av_n(231)。第 4–5 页第 4 节及引理 2 把一次压栈与反向运行中的弹栈对应，得到首两项互换模式对的长度保持双射。定理 2 明列经典 Sort_n(123,213) 的基数为 c_n。Berlow 的 arXiv:2008.01164v2 第 2–3 页定义 1.2、1.3、1.4 给出经典规避、受限栈和 reduced 条件。集合 T={123,213} 的不同模式同长，互不包含，因而是 reduced。123 调换首两项后为 213，反过来也成立，故 T 满足定理 1.5 的封闭条件。第一道映射 F=s_T 在每个 S_n 上为双射，逆为 r∘F∘r，其中 r 反转字。定义 1.6 规定第二道为 West 的 s。第 6 页推论 1.7 的证明取原像 F⁻¹(s⁻¹(id_n))，其基数为 |s⁻¹(id_n)|=C_n。两条文献各自通过逐栈字的联合规避与逐输入的运行对应，给出全部 n≥1 的答案。 Mathlib 的 catalan n 使用同一编号，起点为 C_0=1，递推为 C_{m+1}=∑_{i=0}^{m} C_i C_{m−i}。按首次回到高度零分解非空 Dyck 路径，去掉包围第一段的上步与下步，得到长度分别为 2i 和 2(m−i) 的两条路径，故路径计数满足同一递推。对有 n 个上步和 n 个下步的路径，反射首次到达高度 −1 的初段，把越界路径双射到有 n+1 个上步、n−1 个下步的路径。因此 n≥1 时 C_n=binom(2n,n)−binom(2n,n+1)=binom(2n,n)/(n+1)，该商为整数。Baril 等第 2 页给出同一公式及 A000108。",
+    "domains": "Fin n 下标 i 对应位置 i.val+1，排列值 (π i).val+1 落在 1 至 n。压栈、弹栈和清栈只是移动值，未读输入、栈和输出前缀的互异项合起来总是原输入的各项。完整输出仍属于 S_n。",
+    "nonvacuity": "每个正长度都有恒等输入。第一道栈的双射性还给出恒等输出的输入原像，恒等输出规避 231，故合格集合在每个正长度非空。",
+    "preparer": "site-publication-f184e22baf4c622660daba7276ff0113087685ac",
+    "reviewer": "site-review-zv1il1ONy78zBEqS19hxHsAgeLv0l3zmsismIz8tuRQ",
+    "source_sha256": "40c5688d2bb6a8c44e536d57847372ae456d8569ba8c81dace3e169bdc2efa7c",
+    "target_digest": "4464d32812fc808055eb67f6c3aa7a87d335826819e8b58a0daf20cfc9284b8f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "William Zhao"
+    ],
+    "locator": "Section 5, Table 4, first pair in the Catalan row and the conjecture sentence immediately below Table 4, printed and PDF page 21.",
+    "path": "README.md",
+    "prior_credit": "William Zhao conjectured the vincular enumeration on p. 21 of arXiv:2410.17057v1. Baril, Cerbai, Khalil and Vajnovszki (arXiv:2004.01812v2, Theorem 2) and Katalin Berlow (arXiv:2008.01164v2, Corollary 1.7) prove the classical {123,213} enumeration. The independent review proves that joint last-two adjacency avoidance gives the same first stack on every input. Knuth identifies classical 231 avoidance for the second stack. OEIS A000108 identifies the Catalan sequence.",
+    "revision": "f184e22baf4c622660daba7276ff0113087685ac",
+    "sha256": "40c5688d2bb6a8c44e536d57847372ae456d8569ba8c81dace3e169bdc2efa7c"
+  },
+  "source_digest": "40c5688d2bb6a8c44e536d57847372ae456d8569ba8c81dace3e169bdc2efa7c",
+  "sources": {
+    "README.md": {
+      "sha256": "40c5688d2bb6a8c44e536d57847372ae456d8569ba8c81dace3e169bdc2efa7c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The old stack is read from top to bottom. A new pattern must start with `x`.\n    The other two entries come from an adjacent pair of the old stack. -/\ndef ZhaoTableFour.blocksPush (x : ℕ) (stack : List ℕ) : Bool :=\n  (stack.zip stack.tail).any fun (y, z) =>\n    decide ((x < y ∧ y < z) ∨ (y < x ∧ x < z))\n\n/-- Return the entries popped before pushing `x`, followed by the new stack. -/\ndef ZhaoTableFour.push (x : ℕ) : List ℕ → List ℕ × List ℕ\n  | [] => ([], [x])\n  | y :: rest =>\n      if ZhaoTableFour.blocksPush x (y :: rest) then\n        let (popped, newStack) := ZhaoTableFour.push x rest\n        (y :: popped, newStack)\n      else\n        ([], x :: y :: rest)\n\ndef ZhaoTableFour.stackSort : List ℕ → List ℕ → List ℕ\n  | [], stack => stack\n  | x :: input, stack =>\n      let (popped, newStack) := ZhaoTableFour.push x stack\n      popped ++ ZhaoTableFour.stackSort input newStack\n\n/-- Detect a classical 231 occurrence whose first entry is `x`. -/\ndef ZhaoTableFour.contains231StartingWith (x : ℕ) : List ℕ → Bool\n  | [] => false\n  | y :: rest =>\n      (decide (x < y) && rest.any (fun z => decide (z < x))) ||\n        ZhaoTableFour.contains231StartingWith x rest\n\ndef ZhaoTableFour.avoids231 : List ℕ → Bool\n  | [] => true\n  | x :: rest =>\n      !ZhaoTableFour.contains231StartingWith x rest && ZhaoTableFour.avoids231 rest\n\ndef ZhaoTableFour.sortableCount (n : ℕ) : ℕ :=\n  ((Finset.univ : Finset (Equiv.Perm (Fin n))).filter fun π =>\n    let input := List.ofFn fun i : Fin n => (π i).val + 1\n    ZhaoTableFour.avoids231 (ZhaoTableFour.stackSort input []) = true).card\n\n/-- William Zhao, arXiv:2410.17057v1, Section 5, Table 4, first Catalan pair. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n → ZhaoTableFour.sortableCount n = catalan n\n",
+    "state": "preparing",
+    "target_digest": "4464d32812fc808055eb67f6c3aa7a87d335826819e8b58a0daf20cfc9284b8f"
+  },
+  "target_id": "proposition"
+}
